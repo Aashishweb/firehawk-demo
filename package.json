@@ -1,0 +1,9 @@
+{
+  "name": "firehawk-demo",
+  "private": true,
+  "description": "Firehawk demo website. 3D scenes are bundled from src/ into js/firehawk3d.js",
+  "scripts": {
+    "build": "esbuild src/main3d.js --bundle --minify --format=iife --target=es2019 --loader:.jpg=dataurl --outfile=js/firehawk3d.js"
+  },
+  "devDependencies": { "esbuild": "^0.24.0", "three": "0.170.0" }
+}
