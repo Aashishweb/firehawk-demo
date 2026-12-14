@@ -188,7 +188,7 @@ export function initGlobe(canvas, ui) {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
     mobile = w < 860;
-    world.position.set(mobile ? 0 : 0.9, mobile ? -0.95 : -0.02, 0);
+    world.position.set(mobile ? 0 : 0.9, mobile ? 0 : -0.02, 0);
   }
   addEventListener("resize", resize); resize();
 
@@ -242,7 +242,7 @@ export function initGlobe(canvas, ui) {
     if (!visible) return;
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     intro = Math.min(intro + dt / 3.2, 1); const ei = 1 - Math.pow(1 - intro, 4);
-    camera.position.z = THREE.MathUtils.lerp(10, mobile ? 6.2 : 5.1, ei);
+    camera.position.z = THREE.MathUtils.lerp(10, mobile ? 5.3 : 5.1, ei);
     if (!reduce) {
       if (userHold > 0) userHold -= dt; else { cycleTimer += dt; if (cycleTimer > 5.5) select((active % (MISSIONS.length - 1)) + 1); }
       if (!dragging) { target.y += spinV; spinV *= 0.95; }

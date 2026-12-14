@@ -22,7 +22,14 @@
 
   /* ---------- Header + mobile nav ---------- */
   const header = $("#header");
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 30);
+  const progress = $("#scrollProgress");
+  const onScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 30);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+    }
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -31,6 +38,7 @@
     nav.classList.toggle("open", open);
     burger.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
   };
   burger.addEventListener("click", () => toggleNav(!nav.classList.contains("open")));
@@ -47,6 +55,23 @@
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   $$("main section[id]").forEach((s) => spy.observe(s));
+
+  /* ---------- 3D globe: load its bundle only when it is needed ----------
+     js/firehawk3d.js is large, so it loads after the landing film has
+     started, or as soon as the visitor scrolls towards the globe. */
+  let globeLoaded = false;
+  const loadGlobe = () => {
+    if (globeLoaded) return;
+    globeLoaded = true;
+    const s = document.createElement("script");
+    s.src = "js/firehawk3d.js";
+    document.body.appendChild(s);
+  };
+  const deploy = $("#deployments");
+  if (deploy && "IntersectionObserver" in window) {
+    new IntersectionObserver((entries, ob) => { if (entries[0].isIntersecting) { ob.disconnect(); loadGlobe(); } }, { rootMargin: "300px 0px" }).observe(deploy);
+  }
+  window.addEventListener("load", () => setTimeout(loadGlobe, 2500));
 
   /* ---------- Reveal on scroll (with stagger) ---------- */
   const revealObs = new IntersectionObserver((entries) => {

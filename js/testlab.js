@@ -49,9 +49,10 @@
   buttons.forEach((b) => b.addEventListener("click", () => { userPicked = true; play(+b.dataset.i); }));
 
   // Telemetry + progress follow the clip time
+  let onScreen = false;
   function tick() {
     requestAnimationFrame(tick);
-    if (current < 0) return;
+    if (current < 0 || !onScreen) return;
     const v = front, d = v.duration || 6, k = Math.min(1, (v.currentTime || 0) / d);
     bar.style.transform = `scaleX(${k})`;
     const active = buttons[current] && buttons[current].querySelector(".scenario__bar i");
@@ -76,6 +77,7 @@
   const mon = document.getElementById("monitor");
   let started = false;
   new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
     if (e.isIntersecting) { if (!started) { started = true; play(0); if (!reduce) scheduleAuto(); } else front.play().catch(() => {}); }
     else { A.pause(); B.pause(); }
   }, { threshold: 0.25 }).observe(mon);

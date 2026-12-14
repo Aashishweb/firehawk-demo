@@ -8,10 +8,13 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
 
   <!-- ============ PRELOADER ============ -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -39,12 +42,16 @@
                 <a href="#clients" class="nav__link">Clients</a>
         <a href="#achievements" class="nav__link">Achievements</a>
         <a href="#contact" class="nav__link nav__cta">Contact</a>
+        <div class="nav__extra">
+          <a href="tel:+918448440199">+91 84484 40199</a>
+          <a href="mailto:info@firehawkrugged.com">info@firehawkrugged.com</a>
+        </div>
       </nav>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- ============ HERO: field film (Army / Navy / Drones) ============ -->
     <section class="hero" id="home">
       <div class="hero__film" id="heroFilm" aria-hidden="true"></div>
@@ -67,7 +74,7 @@
 
       <div class="reel hero-in" style="--i:6">
         <div class="container reel__inner">
-          <div class="reel__caption" aria-live="polite">
+          <div class="reel__caption">
             <span class="reel__rec" aria-hidden="true"></span>
             <div><b id="reelPlace">Forward post, Ladakh</b><small id="reelMeta"></small></div>
           </div>
@@ -78,8 +85,10 @@
 
     <!-- ============ DEPLOYMENTS: live 3D globe ============ -->
     <section class="deploy" id="deployments" data-nav="home">
-      <canvas id="globe" class="globe-canvas" aria-label="Interactive 3D globe showing Firehawk deployments"></canvas>
-      <div id="globeLabels" class="globe-labels"></div>
+      <div class="deploy__globe">
+        <canvas id="globe" class="globe-canvas" aria-label="Interactive 3D globe showing Firehawk deployments"></canvas>
+        <div id="globeLabels" class="globe-labels"></div>
+      </div>
       <div class="deploy__vignette" aria-hidden="true"></div>
 
       <div class="container deploy__inner">
@@ -89,7 +98,7 @@
           <p class="deploy__lead reveal">Firehawk devices work in more than 25 countries. Drag the globe or pick a location to see the job they do there.</p>
         </div>
 
-        <aside class="ops reveal" aria-live="polite">
+        <aside class="ops reveal" aria-label="Live ops feed">
           <div class="ops__head"><span class="ops__rec"></span> Live ops feed</div>
           <div class="ops__card" id="opsCard">
             <small data-f="coords">--</small>
@@ -119,7 +128,7 @@
           <div class="monitor__shade" aria-hidden="true"></div>
           <div class="monitor__rec" aria-hidden="true"><span></span>REC <b id="labTime">00:00:00</b></div>
 
-          <div class="monitor__readout" aria-live="polite">
+          <div class="monitor__readout">
             <h3 id="labTitle">Drop test</h3>
             <p id="labDesc">Dropped onto concrete. The corner bumpers absorb the shock and the display keeps running.</p>
             <dl class="telemetry" id="labTelemetry"></dl>
@@ -157,7 +166,7 @@
         </div>
         <div class="journey__panel">
           <div class="journey__art" id="journeyArt" aria-hidden="true"></div>
-          <div class="journey__text" aria-live="polite">
+          <div class="journey__text">
             <h4 id="journeyHead"></h4>
             <p id="journeyBody"></p>
             <div class="chips" id="journeyFacts"></div>
@@ -293,11 +302,11 @@
       <div class="container quotes">
         <blockquote class="quote reveal">
           <p>"The tablets held up through a full summer exercise in the Thar. Zero failures across the fleet."</p>
-          <cite>Programme lead, Defence integrator <em>(sample testimonial)</em></cite>
+          <cite>Programme lead, Defence integrator <span class="tag">Sample quote</span></cite>
         </blockquote>
         <blockquote class="quote reveal">
           <p>"Our pilots finally have a ground station screen they can read at noon. Setup in the field went from 20 minutes to 5."</p>
-          <cite>Operations head, UAV manufacturer <em>(sample testimonial)</em></cite>
+          <cite>Operations head, UAV manufacturer <span class="tag">Sample quote</span></cite>
         </blockquote>
       </div>
     </section>
@@ -350,12 +359,12 @@
           <div class="form__corner tl"></div><div class="form__corner tr"></div><div class="form__corner bl"></div><div class="form__corner br"></div>
           <h3>Request a quote or demo</h3>
           <div class="form__row">
-            <div class="field"><input id="f-name" name="name" required placeholder=" " /><label for="f-name">Full name *</label></div>
-            <div class="field"><input id="f-org" name="organisation" placeholder=" " /><label for="f-org">Organisation</label></div>
+            <div class="field"><input id="f-name" name="name" autocomplete="name" required placeholder=" " /><label for="f-name">Full name *</label></div>
+            <div class="field"><input id="f-org" name="organisation" autocomplete="organization" placeholder=" " /><label for="f-org">Organisation</label></div>
           </div>
           <div class="form__row">
-            <div class="field"><input id="f-email" name="email" type="email" required placeholder=" " /><label for="f-email">Email *</label></div>
-            <div class="field"><input id="f-phone" name="phone" type="tel" placeholder=" " /><label for="f-phone">Phone</label></div>
+            <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" required placeholder=" " /><label for="f-email">Email *</label></div>
+            <div class="field"><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " /><label for="f-phone">Phone</label></div>
           </div>
           <div class="field">
             <select id="f-interest" name="interest" required>
@@ -422,6 +431,6 @@
   <script src="js/hero.js"></script>
   <script src="js/about.js"></script>
   <script src="js/testlab.js"></script>
-  <script src="js/firehawk3d.js"></script>
+  <!-- js/firehawk3d.js (3D globe) is loaded by js/main.js when it is needed -->
 </body>
 </html>

@@ -30,6 +30,7 @@ the FT-101 tablet photo, so they are illustrations, not real deployments.
 The globe under the landing is real-time WebGL built with three.js. It starts a
 few seconds after the page loads (or as soon as you scroll to it), so the
 landing film starts smoothly.
+`js/main.js` loads the bundle a couple of seconds after the page loads (or when you scroll near the globe), so it never slows the first screen.
 Source is in `src/`, bundled into `js/firehawk3d.js` (textures are embedded so the
 site still works by double-clicking `index.html`).
 
@@ -147,4 +148,6 @@ assets/media/       Put downloaded Test Lab clips here
 - Infinite client marquee
 - Floating-label contact form with validation and success animation
 - Fully responsive with animated mobile menu
+- Mobile layout tuned for phones from 360 px: full-screen menu with contact details, globe in its own band, single-column form, two-column footer
+- Accessibility: skip link, keyboard-friendly tabs, hidden menu removed from tab order, form autofill hints
 - Respects the user's "reduce motion" accessibility setting
