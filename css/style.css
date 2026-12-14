@@ -85,7 +85,7 @@ p { margin: 0 0 1em; color: var(--muted); }
 .brand img { height: 40px; width: auto; transition: transform .4s var(--ease); }
 .brand:hover img { transform: scale(1.04); }
 .nav { display: flex; align-items: center; gap: 6px; }
-.nav__link { font-family: var(--font-display); font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px; position: relative; color: #c5cdd1; transition: color .3s; }
+.nav__link { font-family: var(--font-display); font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px; position: relative; white-space: nowrap; color: #c5cdd1; transition: color .3s; }
 .nav__link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; background: var(--fire); transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
 .nav__link:hover, .nav__link.active { color: #fff; }
 .nav__link:hover::after, .nav__link.active::after { transform: scaleX(1); transform-origin: left; }
@@ -563,6 +563,9 @@ p { margin: 0 0 1em; color: var(--muted); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
+  .nav { gap: 0; }
+  .nav__link { padding: 8px 9px; font-size: .8rem; letter-spacing: .06em; }
+  .nav__link::after { left: 9px; right: 9px; }
   .ops { width: 320px; }
   .reel__tab { width: 110px; }
   .about__grid, .contact__grid { grid-template-columns: 1fr; gap: 50px; }
