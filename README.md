@@ -134,6 +134,7 @@ assets/media/       Put downloaded Test Lab clips here
 | Add a product | Copy a block in `js/products.js`. `category` must be `phone`, `tablet`, `laptop`, `server` or `switch` |
 | Product image | Save to `assets/img/` and set `render: "assets/img/your-file.webp"` (large cut-out) and/or `image:` (photo). If neither loads, a built-in illustration is shown |
 | Director photos | Replace the file in `assets/img/team/` (same name, square JPG) |
+| Browser cache | After changing CSS, JS or a photo, change the `?v=` number on its link in `index.html` (e.g. `?v=20261215b` to `?v=20261216a`) so visitors get the new file instead of a cached one |
 | Clients | `#clients` section in `index.html` (the list is repeated twice for the seamless scroll loop) |
 | Social links | `.socials` in the contact section. Instagram and YouTube are `#` placeholders |
 
