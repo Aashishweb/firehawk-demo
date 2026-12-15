@@ -56,11 +56,13 @@ npm run build
 
 - The three director cards are in `#leadership` in `index.html` (name, role,
   LinkedIn link).
-- Until photos are added, each card shows the person's initials.
-- To add a photo: save a portrait (about 800 x 1000 px, JPG) into
-  `assets/img/team/` with the file name given in the comment inside that card
-  (for example `vijay-sheth.jpg`), then uncomment the `<img>` line under it.
-  Photos show in black and white and turn to colour on hover.
+- Photos are in `assets/img/team/` (square JPG, about 720 x 720 px). To change
+  one, replace the file with the same name. The current ones were cropped from
+  the directors' LinkedIn profile pictures; swap in official headshots before
+  going live.
+- If a photo is missing, the card shows the person's initials instead.
+- Photos show in black and white and turn to colour on hover (always colour on
+  phones and tablets).
 
 ## Product series explorer
 
@@ -131,7 +133,7 @@ assets/media/       Put downloaded Test Lab clips here
 | Fonts | Google Fonts link in `index.html` + `--font-display` / `--font-body` in CSS |
 | Add a product | Copy a block in `js/products.js`. `category` must be `phone`, `tablet`, `laptop`, `server` or `switch` |
 | Product image | Save to `assets/img/` and set `render: "assets/img/your-file.webp"` (large cut-out) and/or `image:` (photo). If neither loads, a built-in illustration is shown |
-| Director photos | Save to `assets/img/team/` and uncomment the `<img>` line in that card in `#leadership` |
+| Director photos | Replace the file in `assets/img/team/` (same name, square JPG) |
 | Clients | `#clients` section in `index.html` (the list is repeated twice for the seamless scroll loop) |
 | Social links | `.socials` in the contact section. Instagram and YouTube are `#` placeholders |
 
@@ -142,7 +144,7 @@ assets/media/       Put downloaded Test Lab clips here
 - **Placeholder products**: FL-140, FL-12X (laptops), FS-2U, FS-E1 (servers), FW-16, FW-8P (switches) are demo models with typical specs. Replace with real models and specs.
 - **Client names** (Indian Army, Indian Navy, BEL, etc.): confirm permission to display them publicly.
 - **Testimonials** are samples and are labelled as such.
-- **Leadership**: names and roles came from the client. Add official photos, and confirm each person is happy to be listed with a LinkedIn link.
+- **Leadership**: names and roles came from the client. Photos are cropped from LinkedIn profile pictures; replace with official headshots and confirm each person is happy to be listed with a LinkedIn link.
 - **Spec claims** such as the 1.2 m drop height in the Test Lab readouts and "sunlight readable": confirm against real product specs.
 - **Contact form** is demo-only: it validates and shows a success animation but does not send. To make it send email, either:
   - Use a form service like Formspree: set `<form action="https://formspree.io/f/XXXX" method="POST">` and remove the `e.preventDefault()` block in `js/main.js`, or
